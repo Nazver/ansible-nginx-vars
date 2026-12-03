@@ -1,0 +1,10 @@
+---
+- name: Inspect variable precedence
+  hosts: webservers
+  gather_facts: false
+  vars:
+    nginx_port: 9000
+  tasks:
+    - name: Print server variables
+      ansible.builtin.debug:
+        msg: "Host: {{ inventory_hostname }}, server_name: {{ server_name }}, root_dir: {{ root_dir }}, nginx_port: {{ nginx_port }}"
